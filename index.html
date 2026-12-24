@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PixelFleet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#006857;--glow:#70edcf">
+<header>
+  <nav><b><i>◩</i>PixelFleet</b><span>PARALLEL COMPUTING</span></nav>
+  <h1>Render in parallel</h1>
+  <p>Split a fractal into tiles, monitor worker activity and compare the output with a serial render.</p>
+</header>
+<main>
+  <aside><h2>Render settings</h2>
+<label>Fractal<select id="set"><option>Mandelbrot</option><option>Julia</option></select></label>
+<label>Long edge<select id="width"><option>480</option><option selected>900</option><option>1500</option></select></label>
+<label>Iteration limit<select id="limit"><option>64</option><option selected>160</option><option>320</option><option>640</option></select></label>
+<label>Worker pool<select id="workers"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+<label>Palette<select id="palette"><option>Lagoon</option><option>Solar</option><option>Orchid</option></select></label>
+<button id="render" class="primary">Render tiles →</button>
+<div class="row"><button id="reset">Reset view</button><button id="back">Zoom out</button><button id="stop">Stop</button></div>
+<p>Tap a location in the image to center it and zoom in 2×.</p>
+
+    <p id="notice" role="alert"></p>
+  </aside>
+  <section aria-label="Results">
+<div class="stats" id="metrics"></div>
+<canvas id="image" width="900" height="600" aria-label="Fractal render" style="cursor:zoom-in;background:#101c30"></canvas>
+<div class="track"><i id="progress"></i></div>
+<div class="row"><small id="status" role="status"></small><button id="png">Save PNG</button></div>
+<article><h2>Tiles per worker</h2><div id="load"></div></article>
+<button id="check">Compare with serial render</button>
+<p id="result" role="status"></p>
+</section>
+</main>
+<footer>ASTRA LABS　 /　 LOCAL PROCESSING　 /　 24 DEC 2026</footer>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# PixelFleet
+
+Render Mandelbrot and Julia fractals with a dynamic pool of browser workers. Compare the finished RGBA image against a serial render and save a PNG.
+
+## Run
+
+Open index.html in a modern browser. For the parallel path, allow local Blob workers. A browser that disables workers falls back to rendering one tile at a time on the main thread. Run `node --test test.cjs` with Node 20+ to exercise the same worker code through worker_threads.
+
+## Experiment
+
+1. Choose Julia, a width of 480 pixels and four workers. Sixteen 20-row tiles form the 480 × 320 image.
+2. Select Compare with serial render. The expected difference is zero across 153,600 pixels. Change the worker count and repeat.
+3. Tap a point to recenter and double the zoom. Compare the palettes and increase the iteration limit to see more detail. Reset view returns to the default center for the current fractal.
+4. Select Save PNG to keep the completed image. Stop cancels work. A new render starts from the current settings.
+
+## Implementation
+
+engine.js iterates z ← z² + c until the magnitude exceeds two or the limit is reached. For Mandelbrot, z starts at zero and c is the pixel coordinate. For Julia, z starts at the pixel coordinate and c is fixed at −0.8 + 0.156i. Color depends on a smoothed escape count.
+
+app.js hands an idle worker its next strip. Transferable pixel buffers avoid copying results between worker and page. A generation identifier rejects stale messages after cancellation. Rendering costs at most O(width × height × iterations). The output canvas uses four bytes per pixel before display overhead.
+
+The serial check includes comparison and event-loop yields. The parallel timing includes worker startup and screen updates. These are end-to-end observations, not a controlled speedup benchmark. Parallelism depends on hardware, browser scheduling and page policy. Iteration caps approximate the fractal boundary. Tests cover coordinates, tile boundaries, colors and byte equality for both fractals.
