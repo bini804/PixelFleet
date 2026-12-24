@@ -1,6 +1,14 @@
 # PixelFleet
 
-Render Mandelbrot and Julia fractals with a dynamic pool of browser workers. Compare the finished RGBA image against a serial render and save a PNG.
+**Parallel rendering** · Explore Mandelbrot and Julia fractals with a pool of browser workers.
+
+![Mandelbrot set rendered across 30 tiles with four workers](./preview.png)
+
+**[Download app ZIP](https://github.com/bini804/PixelFleet/archive/refs/heads/main.zip)** · [Full-size preview](./preview.png) · [Tests](./test.cjs)
+
+Extract the ZIP and open `index.html` in a browser. The app runs offline.
+
+> **Try it** — Tap the edge of the fractal to zoom in. Select **Compare with serial render** to check whether all pixels match.
 
 ## Run
 
